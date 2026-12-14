@@ -1,0 +1,54 @@
+
+/* Table Main Styling */
+#invoiceContainer {
+    background-color: #f0f5fa;
+}
+
+/* Table Header */
+.table thead th {
+    background-color: #263f5f;
+    color: #ffffff;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: 500;
+    border: none;
+}
+
+/* Table Body */
+.table tbody td {
+    background-color: #eaf1f8;
+    color: #263f5f;
+    padding: 15px;
+    font-size: 15px;
+    vertical-align: middle;
+    border-color: #d5e0ec;
+}
+
+/* Alternate Rows */
+.table tbody tr:nth-child(even) td {
+    background-color: #dce8f3;
+}
+
+/* Hover Effect */
+.table tbody tr:hover td {
+    background-color: #c9dced;
+    transition: 0.3s;
+}
+
+/* Edit Button */
+.table .btn-info {
+    background-color: #3976a8;
+    border: none;
+    color: white;
+}
+
+/* Delete Button */
+.table .btn-danger {
+    background-color: #c65c65;
+    border: none;
+}
+
+/* Button Hover */
+.table .btn:hover {
+    opacity: 0.85;
+}
