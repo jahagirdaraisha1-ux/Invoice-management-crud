@@ -120,3 +120,26 @@ function onInvoiceAdd  (eve)  {
         timer:3000
     });
 };
+
+// Edit Functionality
+
+function onEdit  (id)  {
+    let Edit_OBJ = invoiceArr.find(invoice => invoice.invoiceId === id);
+    if(!Edit_OBJ){
+        console.log('invoice not found!');
+            return;
+    }
+    invoiceNumberControl.value = Edit_OBJ.invoiceNumber;
+    customerNameControl.value = Edit_OBJ.customerName;
+    invoiceDateControl.value = Edit_OBJ.invoiceDate;
+    dueDateControl.value = Edit_OBJ.dueDate;
+    amountControl.value = Edit_OBJ.amount;
+    paymentStatusControl.value = Edit_OBJ.paymentStatus;
+     
+    invoiceForm.setAttribute('edit-id',id);
+    editId = id;
+    addInvoiceBtn.classList.add('d-none');
+    updateInvoiceBtn.classList.remove('d-none');
+
+};
+
