@@ -145,7 +145,7 @@ function onEdit  (id)  {
 
 // Update Functionality
 
-const onInvoiceUpdate = () => {
+function onInvoiceUpdate  ()  {
 
     let findIndex = invoiceArr.findIndex(invoice => invoice.invoiceId === editId);
 
