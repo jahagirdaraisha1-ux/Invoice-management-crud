@@ -120,3 +120,86 @@ function onInvoiceAdd  (eve)  {
         timer:3000
     });
 };
+
+// Edit Functionality
+
+function onEdit  (id)  {
+    let Edit_OBJ = invoiceArr.find(invoice => invoice.invoiceId === id);
+    if(!Edit_OBJ){
+        console.log('invoice not found!');
+            return;
+    }
+    invoiceNumberControl.value = Edit_OBJ.invoiceNumber;
+    customerNameControl.value = Edit_OBJ.customerName;
+    invoiceDateControl.value = Edit_OBJ.invoiceDate;
+    dueDateControl.value = Edit_OBJ.dueDate;
+    amountControl.value = Edit_OBJ.amount;
+    paymentStatusControl.value = Edit_OBJ.paymentStatus;
+     
+    invoiceForm.setAttribute('edit-id',id);
+    editId = id;
+    addInvoiceBtn.classList.add('d-none');
+    updateInvoiceBtn.classList.remove('d-none');
+
+};
+
+// Update Functionality
+
+function onInvoiceUpdate  ()  {
+
+    let findIndex = invoiceArr.findIndex(invoice => invoice.invoiceId === editId);
+
+    if (findIndex === -1) return;
+
+    invoiceArr[findIndex] = {
+        ...invoiceArr[findIndex],
+        invoiceNumber: invoiceNumberControl.value,
+        customerName: customerNameControl.value,
+        invoiceDate: invoiceDateControl.value,
+        dueDate: dueDateControl.value,
+        amount: amountControl.value,
+        paymentStatus: paymentStatusControl.value
+    };
+
+    saveData();
+
+    createTable(invoiceArr);
+
+    invoiceForm.reset();
+
+    editId = null;
+
+    addInvoiceBtn.classList.remove('d-none');
+    updateInvoiceBtn.classList.add('d-none');
+
+    Swal.fire('Updated!', 'Invoice Updated Successfully!', 'success');
+};
+
+// Remove Functionality
+function onRemove  (id)  {
+
+    Swal.fire({
+        title: 'Are you sure?',
+        text: 'You want to delete this invoice?',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, Delete'
+    }).then((result) => {
+
+        if (result.isConfirmed) {
+
+            invoiceArr = invoiceArr.filter(invoice => invoice.invoiceId !== id);
+
+            saveData();
+
+            createTable(invoiceArr);
+
+            Swal.fire('Deleted!', 'Invoice Deleted Successfully!', 'success');
+        }
+
+    });
+};
+
+// Event Listeners
+invoiceForm.addEventListener('submit', onInvoiceAdd);
+updateInvoiceBtn.addEventListener('click', onInvoiceUpdate);
