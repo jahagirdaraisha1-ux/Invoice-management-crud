@@ -49,12 +49,12 @@ if (localStorage.getItem('invoiceArr')){
 }
 
 // Save Data
-const saveData = () => {
+function saveData  ()  {
     localStorage.setItem('invoiceArr', JSON.stringify(invoiceArr));
 };
 
 // Create Table
-const createTable = (arr) => {
+function createTable  (arr)  {
 
     let result = '';
 
@@ -89,3 +89,34 @@ const createTable = (arr) => {
 };
 createTable(invoiceArr);
 
+// Add Functionality
+
+function onInvoiceAdd  (eve)  {
+
+    eve.preventDefault();
+
+    let invoiceObj = {
+        invoiceNumber: invoiceNumberControl.value,
+        customerName: customerNameControl.value,
+        invoiceDate: invoiceDateControl.value,
+        dueDate: dueDateControl.value,
+        amount: amountControl.value,
+        paymentStatus: paymentStatusControl.value,
+        invoiceId:crypto.randomUUID()
+        
+    };
+
+    invoiceArr.push(invoiceObj);
+
+    localStorage.setItem('invoiceArr',JSON.stringify(invoiceArr));
+
+    createTable(invoiceArr);
+
+    invoiceForm.reset();
+
+    Swal.fire ({
+        title:'Invoice Added Successfully!',
+        icon:'success',
+        timer:3000
+    });
+};
