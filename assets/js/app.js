@@ -143,3 +143,34 @@ function onEdit  (id)  {
 
 };
 
+// Update Functionality
+
+const onInvoiceUpdate = () => {
+
+    let findIndex = invoiceArr.findIndex(invoice => invoice.invoiceId === editId);
+
+    if (findIndex === -1) return;
+
+    invoiceArr[findIndex] = {
+        ...invoiceArr[findIndex],
+        invoiceNumber: invoiceNumberControl.value,
+        customerName: customerNameControl.value,
+        invoiceDate: invoiceDateControl.value,
+        dueDate: dueDateControl.value,
+        amount: amountControl.value,
+        paymentStatus: paymentStatusControl.value
+    };
+
+    saveData();
+
+    createTable(invoiceArr);
+
+    invoiceForm.reset();
+
+    editId = null;
+
+    addInvoiceBtn.classList.remove('d-none');
+    updateInvoiceBtn.classList.add('d-none');
+
+    Swal.fire('Updated!', 'Invoice Updated Successfully!', 'success');
+};
