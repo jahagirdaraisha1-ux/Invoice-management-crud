@@ -145,7 +145,7 @@ function onEdit  (id)  {
 
 // Update Functionality
 
-const onInvoiceUpdate = () => {
+function onInvoiceUpdate  ()  {
 
     let findIndex = invoiceArr.findIndex(invoice => invoice.invoiceId === editId);
 
@@ -174,3 +174,32 @@ const onInvoiceUpdate = () => {
 
     Swal.fire('Updated!', 'Invoice Updated Successfully!', 'success');
 };
+
+// Remove Functionality
+function onRemove  (id)  {
+
+    Swal.fire({
+        title: 'Are you sure?',
+        text: 'You want to delete this invoice?',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, Delete'
+    }).then((result) => {
+
+        if (result.isConfirmed) {
+
+            invoiceArr = invoiceArr.filter(invoice => invoice.invoiceId !== id);
+
+            saveData();
+
+            createTable(invoiceArr);
+
+            Swal.fire('Deleted!', 'Invoice Deleted Successfully!', 'success');
+        }
+
+    });
+};
+
+// Event Listeners
+invoiceForm.addEventListener('submit', onInvoiceAdd);
+updateInvoiceBtn.addEventListener('click', onInvoiceUpdate);
